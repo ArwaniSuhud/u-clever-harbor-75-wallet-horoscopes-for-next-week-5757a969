@@ -16,9 +16,10 @@ function main(): void {
     fail(`entry is ${chars.length} characters, gate allows 1-${MAX_CHARS}`);
   }
   if (ENTRY.trim().length === 0) fail("entry is blank");
-  if (ENTRY.includes("\n") || ENTRY.includes("\t")) {
+  if (ENTRY.includes("\n") || ENTRY.includes("\t") || ENTRY.includes("\r")) {
     fail("entry must be a single line");
   }
+  if (/[\u0000-\u001f]/.test(ENTRY)) fail("entry has a control character");
   if (/ {2,}/.test(ENTRY)) fail("entry has a double space");
   if (ENTRY.split(/\s+/).length > 20) fail("entry is over 20 words");
   if (ENTRY !== ENTRY.trim()) fail("entry has stray surrounding whitespace");
